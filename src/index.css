@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* LIGHT MODE */
+body {
+  background-color: #f9fafb;
+  color: #111827;
+}
+
+/* DARK MODE */
+body.dark {
+  background-color: #0B0B0F;
+  color: #E5E7EB;
+}
+
+/* smooth transition */
+* {
+  transition: all 0.2s ease-in-out;
+}
