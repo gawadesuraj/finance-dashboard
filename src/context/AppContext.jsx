@@ -8,7 +8,7 @@ export const AppProvider = ({ children }) => {
   const [role, setRole] = useState("viewer");
   const [darkMode, setDarkMode] = useState(true);
 
-  // 🌙 Load saved theme
+  // Load saved theme
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme) {
@@ -16,7 +16,7 @@ export const AppProvider = ({ children }) => {
     }
   }, []);
 
-  // 🌙 Apply theme to body
+  // Apply theme to body
   useEffect(() => {
     if (darkMode) {
       document.body.classList.add("dark");
@@ -24,16 +24,16 @@ export const AppProvider = ({ children }) => {
       document.body.classList.remove("dark");
     }
 
-    // 💾 Save theme
+    // Save theme
     localStorage.setItem("theme", darkMode ? "dark" : "light");
   }, [darkMode]);
 
-  // 💾 Save transactions (optional but TOP 5%)
+  // Save transactions (optional but TOP 5%)
   useEffect(() => {
     localStorage.setItem("transactions", JSON.stringify(transactions));
   }, [transactions]);
 
-  // 💾 Load transactions (optional)
+  //  Load transactions (optional)
   useEffect(() => {
     const savedData = localStorage.getItem("transactions");
     if (savedData) {
